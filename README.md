@@ -1,7 +1,7 @@
 <h1 align="center">Iqoniq — Minimalist Tumblr Theme</h1>
 
 <p align="center">
-  A lightweight Tumblr theme by Aqomiq, combining a timeless minimalist design with flexible layouts and playful details. Find <a href="https://www.tumblr.com/theme/41391">Iqoniq Theme</a> in the Tumblr Theme Garden.
+  A lightweight Tumblr theme by Aqomiq, combining a timeless minimalist design with flexible layouts and playful details. The Iqoniq Theme is now also on the <a href="https://www.tumblr.com/theme/41391">Tumblr Theme Garden</a>.
 </p>
 
 <p align="center">
