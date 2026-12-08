@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/REPO/stargazers">
-    <img src="https://img.shields.io/github/stars/OWNER/REPO?style=social" alt="GitHub stars">
+  <a href="https://github.com/aqomiq/Iqoniq-tumblr-theme/stargazers">
+    <img src="https://img.shields.io/github/stars/aqomiq/Iqoniq-tumblr-theme?style=social" alt="GitHub stars">
   </a>
   <a href="https://github.com/OWNER/REPO">
-    <img src="https://img.shields.io/github/languages/top/OWNER/REPO" alt="Top language">
+    <img src="https://img.shields.io/github/languages/top/aqomiq/Iqoniq-tumblr-theme" alt="Top language">
   </a>
 </p>
 
