@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ============================================================
+  THEME — Iqoniq
+  Created by Aqomiq
+  ---
+  A lightweight, timeless minimalist look for your Tumblr—with a playful twist.
+
+  Features
+    - Minimalist, Wide, and masonry Grid layouts
+    - Expanding search and optional endless scrolling
+    - Support for all legacy post types and NPF
+    - Reblog trails, audio and video embed support
+    - Custom lightbox for images
+    - Like and Reblog buttons, tags, and pagination
+    - Optional image lazy-loading
+    - Customizable colors, layout, columns, footer, analytics, CSS, and JS
+    And more!
+
+  Usage: Free for use. You may edit and adapt it freely, but please keep the footer credit ("Aqomiq theme" and "Powered by Tumblr").
+
+  ============================================================
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className += ' js';</script>
+<title>{Title}{block:TagPage} &mdash; {lang:Posts tagged Tag}{/block:TagPage}{block:SearchPage} &mdash; {lang:Search results for SearchQuery}{/block:SearchPage}{block:PermalinkPage}{block:PostSummary} &mdash; {PostSummary}{/block:PostSummary}{/block:PermalinkPage}</title>
+<meta name="description" content="{MetaDescription}">
+<meta name="theme-color" content="{AccentColor}">
+<link rel="icon" href="{Favicon}">
+<link rel="apple-touch-icon" href="{PortraitURL-128}">
+<link rel="alternate" type="application/rss+xml" href="{RSS}">
+
+<!-- Canonical links — HomePage for index, deduped, absolute search canonical -->
+{block:HomePage}<link rel="canonical" href="{BlogURL}">{/block:HomePage}
+{block:TagPage}<link rel="canonical" href="{TagURL}">{/block:TagPage}
+{block:SearchPage}<link rel="canonical" href="{BlogURL}search?q={SearchQuery}">{/block:SearchPage}
+{block:PermalinkPage}<link rel="canonical" href="{Permalink}">{/block:PermalinkPage}
+
+<meta property="og:site_name" content="{Title}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{Title}">
+<meta property="og:description" content="{MetaDescription}">
+
+<meta name="if:Show navigation" content="1">
+<meta name="if:Show search" content="1">
+<meta name="if:Endless scrolling" content="0">
+<meta name="if:Lazy image loading" content="1">
+<meta name="if:Uniform photo aspect ratio" content="0">
+<meta name="select:Layout" content="minimalist" title="Minimalist">
+<meta name="select:Layout" content="wide" title="Wide">
+<meta name="select:Layout" content="grid" title="Grid">
+<meta name="text:Grid columns" content="3">
+<meta name="text:Footer text" content="It's done bro!">
+
+<meta name="color:BgCard" content="#F7F5EF">
+<meta name="color:Muted" content="#89857B">
+<meta name="color:DarkAccent" content="#A32038">
+<meta name="color:LightAccent" content="#E07466">
+
+<meta name="if:GoogleAnalytics" content="0">
+<meta name="text:Google Analytics ID" content="">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+{PostTypographyStyles}
+
+<style>
+:root {
+  --bg:           {BackgroundColor};
+  --text:         {TitleColor};
+  --accent:       {AccentColor};
+  --bg-card:      {color:BgCard};
+  --muted:        {color:Muted};
+  --accent-dark:  {color:DarkAccent};
+  --accent-light: {color:LightAccent};
+/* text */
+  --text-body: color-mix(in srgb, var(--text) 90%, transparent);
+  --text-on-inverse: var(--bg-card);
+  --text-on-inverse-muted: color-mix(in srgb, var(--bg-card) 60%, transparent);
+  --text-on-inverse-faint: color-mix(in srgb, var(--bg-card) 50%, transparent);
+/* border */
+  --border-faint: color-mix(in srgb, var(--text) 14%, transparent);
+  --border-strong: color-mix(in srgb, var(--text) 36%, transparent);
+  --border-on-inverse: color-mix(in srgb, var(--bg-card) 35%, transparent);
+  --border-on-inverse-soft: color-mix(in srgb, var(--bg-card) 30%, transparent);
+  --hairline-on-inverse: color-mix(in srgb, var(--bg-card) 16%, transparent);
+/* overlay */
+  --overlay-cover: color-mix(in srgb, var(--accent) 40%, transparent);
+/* shadow */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--text) 4%, transparent), 0 8px 24px color-mix(in srgb, var(--text) 4%, transparent);
+  --shadow-card-hover: 0 2px 10px color-mix(in srgb, var(--text) 6%, transparent);
+  --shadow-menu: var(--shadow-sm), 0 20px 40px color-mix(in srgb, var(--text) 8%, transparent);
+/* fonts */
+  --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif:   Georgia, "Times New Roman", serif;
+/* animation */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur: .32s;
+  --dur-slow: .6s;
+  --dur-fast: .16s;
+/* misc */
+  --pad: 30px;
+  --mg:  30px;
+  --radius: 16px;
+  --grid-cols: {text:Grid columns};
+}
+@media (max-width: 640px) {
+  :root { --pad: 20px; --mg: 18px; --radius: 12px; }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 400 16px/1.75 var(--font-body);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(1400px 640px at 50% -160px, color-mix(in srgb, var(--text) 3.5%, transparent), transparent 65%);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img, iframe, video, object, embed { max-width: 100%; }
+img { height: auto; vertical-align: middle; }
+::selection { background: var(--accent); color: var(--bg-card); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--text); color: var(--bg-card);
+  padding: 8px 16px; z-index: 999;
+  font: 700 13px/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: .12em;
+}
+.skip:focus { left: 0; }
+
+body > .tmblr-iframe,
+[class*="iframe-controls-container"] { display: none !important; }
+
+.eyebrow { font: 700 11px/1 var(--font-body); text-transform: uppercase; letter-spacing: .3em; }
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 56px;   /* top spacing now owned by .header-wrap */
+  display: flex; flex-direction: column; gap: 64px;
+}
+@media (min-width: 768px) { .main { padding: 0 40px 80px; gap: 88px; } }
+
+body.minimalist .main { max-width: 820px; }
+body.wide .main { max-width: 1360px; }
+body.grid .main { max-width: 1400px; }
+
+/* Header wrap */
+.header-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+  margin-bottom: 64px;
+}
+@media (min-width: 768px) {
+  .header-wrap { padding: 40px 40px 0; margin-bottom: 88px; }
+}
+body.minimalist .header-wrap { max-width: 820px; }
+body.wide .header-wrap { max-width: 1360px; }
+body.grid .header-wrap { max-width: 1400px; }
+body.ask .header-wrap, body.submit .header-wrap { margin-bottom: 24px; }
+
+.header { display: flex; flex-direction: column; }
+
+/* Compact cover */
+.cover {
+  position: relative; display: block; height: 240px;
+  overflow: hidden; border-radius: 26px; background: var(--text);
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--text) 0%, transparent) 55%, var(--overlay-cover));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+}
+@media (max-width: 640px) { .cover { height: 160px; border-radius: 18px; } }
+
+/* Avatar */
+.id-wrap .avatar {
+  position: relative; z-index: 5;
+  display: block;
+  width: 104px; height: 104px;
+  margin: 32px auto 0;
+  background: var(--bg-card);
+  border: 4px solid var(--bg);
+  transition: transform var(--dur) var(--ease), border-radius var(--dur) var(--ease);
+}
+.id-wrap .avatar:hover { transform: translateY(-3px); }
+.id-wrap .avatar.circle { border-radius: 50%; }
+body.has-cover .id-wrap .avatar { margin-top: -52px; }
+body.has-avatar:not(.has-cover) .avatar { margin-top: 48px; }
+
+.id-wrap { text-align: center; }
+.site-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6.5vw, 4.5rem);
+  font-weight: 900; text-transform: uppercase;
+  font-stretch: 125%;
+  letter-spacing: -.02em; line-height: .95;
+  overflow-wrap: anywhere;
+}
+.site-title a { color: inherit; text-decoration: none; transition: color var(--dur) var(--ease); }
+.site-title a:hover { color: var(--accent); }
+.has-avatar .site-title { margin-top: 24px; }
+.descbox { max-width: 640px; margin: 40px auto 0; text-align: center; }
+.descbox-label { display: inline-block; color: var(--accent); margin-bottom: 14px; }
+.descbox-label::after { content: " —"; }
+.descbox-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.6;
+  letter-spacing: .005em;
+  color: var(--text-body);
+}
+
+.nav { position: sticky; top: 0; z-index: 250; } /* above cards; below lightbox (300) */
+.nav-inner {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 12px;
+  padding: 16px 4px 14px;
+  border-top: 1px solid var(--border-faint);
+  border-bottom: 1px solid var(--border-faint);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav-inner { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+.nav-links { grid-column: 2; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; }
+.nav-links a {
+  position: relative;
+  padding: 8px 14px;
+  font: 700 12px/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: .18em;
+  color: var(--text); opacity: .55;
+  text-decoration: none;
+  transition: opacity var(--dur) var(--ease), color var(--dur) var(--ease);
+  white-space: nowrap;
+}
+.nav-links a:hover { opacity: 1; color: var(--accent); }
+.nav-links a.active { opacity: 1; color: var(--accent); }
+.nav-links a.active::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 1px; background: var(--accent); }
+.nav-tools { grid-column: 3; justify-self: end; display: flex; align-items: center; }
+
+.nav-search { position: relative; display: flex; align-items: center; }
+.nav-search .search-toggle { border: 0; background: transparent; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 8px; opacity: .6; border-radius: 50%; transition: opacity var(--dur) var(--ease), color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.nav-search .search-toggle svg { width: 17px; height: 17px; }
+.nav-search .search-toggle:hover { opacity: 1; color: var(--accent); }
+.nav-search .search-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html:not(.js) .search-toggle, html:not(.js) .search-close { display: none; }
+.js .nav-search .search-field { display: flex; align-items: center; gap: 2px; overflow: hidden; max-width: 0; opacity: 0; pointer-events: none; visibility: hidden; transition: max-width .45s var(--ease), opacity var(--dur) var(--ease), visibility var(--dur) var(--ease); }
+.js .nav-search.open .search-field { max-width: 210px; opacity: 1; pointer-events: auto; visibility: visible; }
+.nav-search .search-field input { border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; outline: 0; background: transparent; color: var(--text); font: 600 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .06em; width: 150px; padding: 6px 2px; transition: border-color var(--dur) var(--ease); }
+.nav-search .search-field input:focus { border-color: var(--accent); }
+.nav-search .search-field input::placeholder { color: var(--muted); }
+.nav-search .search-close { border: 0; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; padding: 6px; transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
+.nav-search .search-close:hover { color: var(--accent); transform: rotate(90deg); }
+@media (max-width: 720px) {
+  .nav-inner { grid-template-columns: 1fr; gap: 10px; }
+  .nav-links { grid-column: 1; }
+  .nav-tools { grid-column: 1; justify-self: stretch; justify-content: center; }
+  .nav-search { width: 100%; justify-content: center; }
+  .js .nav-search.open .search-field { max-width: calc(100% - 44px); }
+  .nav-search .search-field input { width: 100%; flex: 1; min-width: 0; }
+}
+
+.page-title { text-align: center; font-family: var(--font-display); font-size: clamp(1.6rem, 4.5vw, 2.6rem); font-weight: 900; text-transform: uppercase; font-stretch: 115%; letter-spacing: .01em; margin: 0; }
+.empty { text-align: center; color: var(--muted); font: 600 11.5px/1.6 var(--font-body); text-transform: uppercase; letter-spacing: .22em; padding: 20px; }
+
+/* ---------- Ask/Submit ---------- */
+body.ask .main, body.submit .main { gap: 24px; padding-bottom: 48px; }
+.ask-frame, .submit-frame { display: block; width: 100%; border: 0; background: transparent; }
+.ask-frame { min-height: 200px; }
+.submit-frame { min-height: 372px; }
+body.ask #posts, body.submit #posts,
+body.ask .pager, body.submit .pager { display: none; }
+iframe[src*="/submit_form/"], iframe[src*="/ask_form/"] {
+   filter: grayscale(100%) !important;
+}
+
+.form-card {
+  position: relative;
+  border: 1px solid var(--border-faint);
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.posts { display: flex; flex-direction: column; gap: 56px; }
+@media (max-width: 640px) { .posts { gap: 36px; } }
+
+/* ---------- GRID LAYOUT — masonry columns (pure CSS, no JS) ---------- */
+body.grid .posts {
+  display: block;              /* override the flex column */
+  column-count: var(--grid-cols);
+  column-gap: var(--mg);
+}
+body.grid .card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: var(--mg);    /* vertical rhythm between cards */
+  break-inside: avoid;
+  -moz-column-break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+/* Responsive column fallback */
+@media (min-width: 641px) and (max-width: 1024px) {
+  body.grid .posts { column-count: min(var(--grid-cols), 2); }
+}
+@media (max-width: 640px) {
+  body.grid .posts { column-count: 1; }
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius);
+  overflow: visible;
+  transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card-hover); }
+.card.quote { background: var(--text); color: var(--bg-card); border-color: transparent; }
+
+/* Header row — avatar / reblog marker / date */
+.top { display: flex; align-items: center; gap: 14px; padding: 22px var(--pad) 8px; font-size: 13px; }
+.top a { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; color: var(--text); text-decoration: none; transition: color var(--dur) var(--ease); }
+.top a:hover { color: var(--accent); }
+.top img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.top .reblog { border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+.top .date { margin-left: auto; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
+.top .date a { color: inherit; letter-spacing: .02em; gap: 0; font-size: inherit; }
+@media (max-width: 480px) { .top { flex-wrap: wrap; } .top .date { width: 100%; margin-left: 0; } }
+.card.quote .top a { color: var(--text-on-inverse); }
+.card.quote .top a:hover { color: var(--accent-light); }
+.card.quote .top img { border-color: var(--border-on-inverse); }
+.card.quote .top .reblog { border-color: var(--border-on-inverse); }
+.card.quote .top .date { color: var(--text-on-inverse-muted); }
+
+/* TEXT POST */
+.post-title { margin: 14px var(--pad) 0; font-family: var(--font-display); font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.08; font-weight: 900; text-transform: uppercase; font-stretch: 120%; letter-spacing: .005em; overflow-wrap: anywhere; }
+.post-title a { color: inherit; text-decoration: none; transition: color var(--dur) var(--ease); }
+.post-title a:hover { color: var(--accent); }
+
+.body { padding: 0 var(--pad); margin-top: 16px; font-size: 16px; line-height: 1.8; color: var(--text-body); overflow-wrap: anywhere; }
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+.body p { margin: 0 0 1em; }
+.body h1, .body h2, .body h3 { font-family: var(--font-display); line-height: 1.2; margin: 1.3em 0 .55em; text-transform: uppercase; letter-spacing: .01em; }
+.body h4, .body h5, .body h6 { font-family: var(--font-display); font-weight: 800; margin: 1.3em 0 .5em; letter-spacing: .01em; }
+.body strong, .body b { font-weight: 700; color: var(--text); }
+.body em, .body i { font-style: italic; }
+.body s, .body strike { text-decoration: line-through; }
+.body ul, .body ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.body li { margin: .4em 0; }
+.body li > ul, .body li > ol { margin-bottom: 0; }
+.body hr { border: 0; height: 1px; background: var(--border-faint); margin: 1.6em 0; }
+.body table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 14px; }
+.body th, .body td { border: 1px solid var(--border-faint); padding: 8px 12px; text-align: left; }
+.body th { background: var(--bg); font-family: var(--font-display); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.body blockquote { margin: 1.4em 0; padding: 14px 18px; background: color-mix(in srgb, var(--bg) 45%, transparent); border-radius: 8px; font-weight: 500; color: var(--text); border-left: 3px solid var(--accent-light); }
+.body pre { overflow: auto; background: var(--bg); border: 1px solid var(--border-faint); border-radius: 10px; padding: 14px; font-size: 14px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.body code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; background: var(--bg); border: 1px solid var(--border-faint); border-radius: 4px; padding: .1em .4em; }
+.body pre code { background: transparent; border: 0; padding: 0; }
+.body a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.body figure, .tmblr-full, .tmblr-embed { margin: 1.4em 0; max-width: 100%; }
+.body img { border-radius: 10px; cursor: zoom-in; }
+.body iframe { display: block; }
+.tmblr-full img { width: 100%; border-radius: 10px; cursor: zoom-in; }
+
+.body :not(img), .note :not(img) { border-radius: 0; }
+.note .note-av, .note .note-av img, .note .note-icon { border-radius: 50% !important; }
+.body blockquote { border-radius: 8px; }
+.body pre { border-radius: 10px; }
+.body .npf_chat { border-radius: 8px; }
+.body .npf-link-block { border-radius: 12px; }
+
+/* NPF rows */
+.npf_row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 1.4em 0; }
+.npf_col { flex: 1 1 220px; min-width: 0; }
+.npf_col img { border-radius: 10px; width: 100%; height: auto; cursor: zoom-in; }
+.npf_col iframe { display: block; width: 100%; border: 0; }
+.npf_col iframe[src*="open.spotify.com"], .body iframe[src*="open.spotify.com"] { width: 100% !important; height: 152px !important; }
+@media (max-width: 560px) { .npf_row { flex-direction: column; } .npf_col { flex-basis: 100%; } }
+.npf_chat { border: 1px solid var(--border-faint); background: color-mix(in srgb, var(--bg) 60%, transparent); border-radius: 8px; padding: 8px 14px; margin: 0 0 8px; }
+.npf-link-block { display: block; border: 1px solid var(--border-faint); border-radius: 12px; overflow: hidden; margin: 1.4em 0; background: var(--bg); }
+.body .tmblr-embed iframe { display: block; width: 100%; border: 0; }
+.photoset_grid { border-radius: 12px; }
+.photoset_grid img { border-radius: 8px; }
+
+/* PHOTO POST */
+.media { margin: 0; padding: 16px var(--pad) 0; }
+.media-frame { position: relative; display: block; width: 100%; line-height: 0; overflow: hidden; border: 1px solid var(--border-faint); border-radius: 14px; background: var(--bg); min-height: 140px; box-shadow: var(--shadow-sm); }
+.media-frame img { width: 100%; height: auto; display: block; transition: transform var(--dur-slow) var(--ease); }
+.media:hover .media-frame img { transform: scale(1.03); }
+body.fit .media-frame { aspect-ratio: 4 / 3; }
+body.fit .media-frame img { height: 100%; object-fit: cover; }
+.photo-caption { padding: 14px var(--pad) 0; margin-top: 0; }
+
+/* PHOTOSET POST */
+.pset { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; border-radius: 14px; overflow: hidden; }
+.pset-img { display: block; min-width: 0; line-height: 0; background: var(--bg); overflow: hidden; min-height: 120px; }
+.pset-img img { width: 100%; height: auto; display: block; transition: transform var(--dur-slow) var(--ease); }
+.pset-img:hover img { transform: scale(1.05); }
+
+body.fit .pset-img { position: relative; min-height: 0; }
+body.fit .pset-img::before { content: ""; display: block; padding-bottom: 100%; }
+body.fit .pset-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 560px) { .pset { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px; } }
+
+/* LIGHTBOX — clean gallery viewer */
+.lightbox {
+  position: fixed; inset: 0;
+  z-index: 300;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--text) 82%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 4vw;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur) var(--ease), visibility var(--dur) var(--ease);
+}
+.lightbox.active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.lb-stage {
+  margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  max-width: min(92vw, 1200px);
+}
+.lb-stage img {
+  max-width: calc(92vw - 140px); max-height: 80vh;
+  width: auto; height: auto;
+  border-radius: 14px; box-shadow: var(--shadow-menu);
+  opacity: 0; transition: opacity .25s ease;
+}
+.lb-count {
+  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+  z-index: 302;
+  padding: 9px 18px;
+  background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+  border: 1px solid var(--border-faint);
+  border-radius: 999px;
+  font: 700 11px/1 var(--font-body); letter-spacing: .18em;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+/* Prev / next — redesigned frosted circular chevron buttons */
+.lb-prev, .lb-next {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  z-index: 302;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  border: 1px solid var(--border-faint);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease),
+              background var(--dur) var(--ease), transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.lb-prev svg, .lb-next svg { width: 22px; height: 22px; stroke: currentColor; }
+.lb-prev:hover, .lb-next:hover {
+  border-color: var(--accent); color: var(--accent);
+  background: var(--bg-card); box-shadow: var(--shadow-menu);
+}
+.lb-prev:hover { transform: translateY(-50%) translateX(-3px); }
+.lb-next:hover { transform: translateY(-50%) translateX(3px); }
+.lb-prev { left: 22px; }
+.lb-next { right: 22px; }
+
+body.lb-open { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .lb-prev { left: 10px; } .lb-next { right: 10px; }
+  .lb-prev, .lb-next { width: 44px; height: 44px; }
+  .lb-prev svg, .lb-next svg { width: 18px; height: 18px; }
+  .lb-stage img { max-width: calc(94vw - 24px); }
+  .lb-count { bottom: 18px; padding: 8px 14px; }
+}
+
+/* QUOTE POST */
+.quote-inner { padding: 64px var(--pad) 56px; text-align: center; }
+.quote-inner::before { content: "“"; font-family: var(--font-serif); font-style: italic; font-size: clamp(3.4rem, 10vw, 5.6rem); display: block; line-height: 1; margin-bottom: -18px; color: var(--accent-light); }
+.quote-text { margin: 10px 0 0; font-family: var(--font-display); font-size: clamp(1.8rem, 5.5vw, 3.2rem); font-weight: 900; text-transform: uppercase; font-stretch: 120%; line-height: 1.08; letter-spacing: .01em; overflow-wrap: anywhere; }
+.quote-src { margin-top: 24px; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 15px; letter-spacing: .02em; color: var(--text-on-inverse-muted); }
+.card.quote .tags a { border-color: var(--border-on-inverse-soft); background: transparent; color: var(--text-on-inverse); }
+.card.quote .tags a:hover { border-color: var(--accent-light); color: var(--accent-light); }
+.card.quote .foot { border-top-color: var(--hairline-on-inverse); }
+.card.quote .foot a { color: var(--text-on-inverse); }
+.card.quote .notes-link:hover { color: var(--accent-light); }
+.card.quote .source { color: var(--text-on-inverse-faint); }
+.card.quote .pinned { color: var(--accent-light); }
+
+/* LINK POST */
+.linkcard { display: block; margin: var(--mg) var(--pad) 0; border: 1px solid var(--border-faint); background: var(--bg); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--text); transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.linkcard:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-card-hover); }
+.linkcard .th-frame { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--border-faint); background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.linkcard .th-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
+.linkcard:hover .th-frame img { transform: scale(1.04); }
+.lt { padding: 20px 22px 22px; }
+.lt .host { margin: 0; font: 700 10.5px/1 var(--font-body); text-transform: uppercase; letter-spacing: .22em; color: var(--muted); }
+.lt .name { margin: 6px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 900; text-transform: uppercase; font-stretch: 120%; line-height: 1.12; overflow-wrap: anywhere; }
+.lt .excerpt { margin: 10px 0 0; font-size: 14.5px; font-weight: 400; line-height: 1.6; color: var(--muted); }
+.lt .author { margin: 6px 0 0; font: 600 10.5px/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+
+/* CHAT POST */
+.chat-lines { margin: 16px var(--pad) 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.chat-lines li { border: 1px solid var(--border-faint); border-radius: 8px; background: var(--bg); padding: 12px 16px; overflow-wrap: anywhere; transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.chat-lines li:hover { border-color: var(--border-strong); transform: translateX(3px); }
+.chat-lines b { font-weight: 700; color: var(--accent); }
+
+/* AUDIO POST */
+.audio-embed { margin: var(--mg) var(--pad) 0; border: 1px solid var(--border-faint); background: var(--bg); border-radius: 12px; padding: 16px; }
+.audio-embed iframe { width: 100%; border: 0; display: block; }
+
+/* VIDEO POST */
+.video-embed { margin: 16px var(--pad) 0; border: 1px solid var(--border-faint); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.video-embed iframe, .video-embed video { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; display: block; }
+.video-embed video { background: #000; }
+
+/* ANSWER POST */
+.qa { margin: 16px var(--pad) 0; border: 1px solid var(--border-faint); background: var(--bg); border-radius: 8px; overflow: hidden; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.qa.qa-answer { background: transparent; border: 0; border-radius: 0; overflow: visible; margin-top: 10px; }
+.qa-who { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px dashed var(--border-faint); font-family: var(--font-body); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--text); }
+.qa-who img { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.qa-who strong { color: var(--accent); }
+.qa .body { padding: 12px 16px; margin: 0; color: var(--text-body); }
+.qa.qa-answer .qa-who { border-bottom-color: var(--accent-light); }
+
+/* REBLOG TRAIL */
+.trail { margin: 14px var(--pad) 0; display: flex; flex-direction: column; border-top: 1px dashed var(--border-faint); padding-top: 4px; }
+.trail-item { padding: 16px 0; border-top: 1px dashed var(--border-faint); }
+.trail-item:first-child { border-top: 0; }
+.trail-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
+.trail-head img { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.trail-head a { color: inherit; text-decoration: none; transition: color var(--dur) var(--ease); }
+.trail-head a:hover { color: var(--accent); }
+.trail .body { padding: 0; margin: 0; font-size: 15px; }
+.gone { color: var(--muted); }
+
+.source { padding: 14px var(--pad) 0; font: 700 10.5px/1 var(--font-body); text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
+.source a:hover { color: var(--accent); }
+.pinned { padding: 14px var(--pad) 0; font: 800 10.5px/1 var(--font-body); text-transform: uppercase; letter-spacing: .2em; color: var(--accent); }
+
+.foot { margin-top: 24px; border-top: 1px solid var(--border-faint); padding: 18px var(--pad) 28px; font-size: 13px; font-weight: 600; }
+.foot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+.foot a { color: var(--text); text-decoration: none; transition: color var(--dur) var(--ease); }
+.foot a:hover { color: var(--accent); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; }
+.tags a { display: inline-block; border: 1px solid var(--border-faint); border-radius: 999px; padding: 6px 14px; font: 700 11px/1 var(--font-body); text-transform: uppercase; letter-spacing: .08em; transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.tags a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.acts { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.act { position: relative; display: inline-grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border-faint); border-radius: 50%; background: transparent; color: var(--text); transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.act svg { grid-area: 1 / 1; width: 19px; height: 19px; fill: transparent; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: fill var(--dur) var(--ease); }
+.act .like_button, .act .reblog_button, .act a.reblog_button { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; opacity: 0; cursor: pointer; overflow: hidden; }
+.act .like_button iframe, .act .reblog_button iframe, .act a.reblog_button img, .act a.reblog_button svg { display: block; width: 100% !important; height: 100% !important; border: 0; margin: 0; }
+.act[data-act="like"]:hover, .act[data-act="reblog"]:hover, .act[data-act="permalink"]:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-card-hover); }
+.act[data-act="like"]:hover svg { fill: var(--accent); }
+.act:active { transform: scale(.94); }
+.act:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.act[data-act="like"]:has(.like_button.liked) { border-color: var(--accent); color: var(--accent); }
+.act[data-act="like"]:has(.like_button.liked) svg { fill: var(--accent); }
+
+/* NOTES */
+.notes-card {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto 56px;
+  scroll-margin-top: 90px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-faint);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.notes-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px 24px; flex-wrap: wrap;
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border-faint);
+}
+.notes-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900; text-transform: uppercase; font-stretch: 120%;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: .02em; line-height: 1;
+}
+.notes-count {
+  font: 700 10px/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: .22em;
+  color: var(--accent);
+  border: 1px solid var(--accent-light);
+  border-radius: 999px;
+  padding: 6px 13px;
+  white-space: nowrap;
+  opacity: .9;
+}
+
+.notes-card ol.notes {
+  margin: 0;
+  padding: 0 24px 32px 30px;
+  list-style: none;
+}
+.notes-card ol.notes li {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 14px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--border-faint);   
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 40px;
+  min-width: 0;
+}
+.notes-card ol.notes li:first-child { border-top: 0; }
+
+.notes-card ol.notes .avatar_frame {
+  flex: 0 0 38px;
+  width: 38px; height: 38px;
+  float: none !important;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+}
+.notes-card ol.notes .avatar_frame img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0;
+}
+
+.notes-card ol.notes .action { flex: 1 1 160px; min-width: 0; display: block; }
+.notes-card ol.notes .action a,
+.notes-card ol.notes .action a.tumblelog { color: var(--accent); font-weight: 600; text-decoration: none; }
+.notes-card ol.notes .action a:hover { text-decoration: underline; }
+.notes-card ol.notes .clear { display: none; }
+
+.notes-card ol.notes li.reblog .reblog_content {
+  flex-basis: 100%;
+  margin-top: 4px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border-faint);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--text-body);
+}
+.notes-card ol.notes li.reblog .reblog_content a.bloglink { color: var(--accent); }
+
+.notes-card ol.notes li.reply blockquote,
+.notes-card ol.notes blockquote {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--accent-light);
+  color: var(--text-body);
+  font-style: italic;
+}
+
+.notes-card ol.notes li.deleted { opacity: .6; }
+.notes-card ol.notes ol.notes { margin: 0; padding: 0; }
+.notes-card ol.notes img { max-width: 100%; height: auto; border-radius: 8px; }
+
+.notes-card ol.notes li.more_notes_link_container { display: block; position: static; text-align: center; padding: 18px 0 4px; border-top: 0; }
+.notes-card ol.notes .more_notes_link {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 1px solid var(--border-faint);
+  border-radius: 999px;
+  background: var(--bg-card);
+  font: 700 11px/1 var(--font-body);
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text);
+  text-decoration: none;
+  margin: 6px 0 0;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.notes-card ol.notes .more_notes_link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+@media (max-width: 640px) {
+  .notes-head { padding: 24px 22px 18px; }
+  .notes-card ol.notes { padding: 20px 22px 24px; }
+  .notes-card ol.notes .avatar_frame { flex-basis: 32px; width: 32px; height: 32px; }
+}
+
+.post-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.post-nav a { border: 1px solid var(--border-faint); border-radius: 999px; background: var(--bg-card); padding: 12px 22px; font: 700 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .14em; color: var(--text); text-decoration: none; transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.post-nav a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-card-hover); }
+.post-nav .next-post { margin-left: auto; }
+
+.blog { padding: 28px; }
+.bl-head { display: flex; align-items: center; gap: 16px; color: var(--text); text-decoration: none; transition: color var(--dur) var(--ease); }
+.bl-head:hover { color: var(--accent); }
+.bl-head img { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-strong); }
+.bl-name { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 900; text-transform: uppercase; font-stretch: 120%; line-height: 1.15; }
+.bl-title { display: block; margin-top: 3px; font: 600 10.5px/1 var(--font-body); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+.bl-desc { margin-top: 14px; font-size: 15px; font-weight: 400; line-height: 1.65; color: var(--muted); }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+@media (max-width: 520px) { .thumbs { grid-template-columns: repeat(2, 1fr); } }
+.thumbs a { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border-faint); background: var(--bg) center / cover no-repeat; transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.thumbs a:hover { transform: scale(1.03); border-color: var(--accent-light); }
+
+.pager { border-top: 1px solid var(--border-faint); padding: 28px 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.pager a { padding: 10px 4px; font: 700 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .24em; color: var(--text); text-decoration: none; transition: color var(--dur) var(--ease); }
+.pager a:hover { color: var(--accent); }
+.pager-c { display: flex; align-items: center; gap: 16px; margin: 0 auto; color: var(--muted); font: 600 11px/1 var(--font-body); text-transform: uppercase; letter-spacing: .24em; }
+.pager-sep { width: 44px; height: 1px; background: var(--accent-light); opacity: .55; }
+.current-num { font-family: var(--font-display); font-weight: 900; font-size: 30px; letter-spacing: 0; line-height: 1; color: var(--text); font-stretch: 120%; }
+.pager-of { padding-top: 2px; }
+
+.site-foot { padding: 0 28px 0; text-align: center; }
+.foot-main { display: flex; justify-content: center; padding: 60px 0 52px; }
+.foot-copy { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.15rem, 3vw, 1.7rem); text-transform: uppercase; font-stretch: 120%; letter-spacing: .03em; line-height: 1.1; color: var(--text); overflow-wrap: anywhere; }
+.foot-copy a { color: inherit; text-decoration: none; transition: color var(--dur) var(--ease); }
+.foot-copy a:hover { color: var(--accent); }
+/* Credit — reduced size / weight / opacity */
+.foot-credit { border-top: 1px solid var(--border-faint); padding: 20px 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; font: 400 9px/1.7 var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: color-mix(in srgb, var(--text) 42%, transparent); }
+.foot-credit a { color: inherit; text-decoration: none; transition: color var(--dur) var(--ease); }
+.foot-credit a:hover { color: var(--accent); }
+.foot-credit .sep { opacity: .5; }
+
+@media print { .acts, .nav, .pager, .post-nav, .cover, .skip { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto !important; }
+  .media:hover .media-frame img, .linkcard:hover .th-frame img, .pset-img:hover img { transform: none; }
+  .linkcard:hover, .card:hover, .tags a:hover, .post-nav a:hover, .chat-lines li:hover, .avatar:hover { transform: none; }
+  .lb-prev:hover, .lb-next:hover { transform: none; }
+}
+
+{CustomCSS}
+</style>
+</head>
+
+<body class="{block:IndexPage}index{/block:IndexPage} {block:PermalinkPage}permalink{/block:PermalinkPage} {block:LikesPage}likes{/block:LikesPage} {block:FollowingPage}following{/block:FollowingPage} {block:AskPage}ask{/block:AskPage} {block:SubmitPage}submit{/block:SubmitPage} {block:IfUniformPhotoAspectRatio}fit{/block:IfUniformPhotoAspectRatio}{block:IfNotUniformPhotoAspectRatio}nofit{/block:IfNotUniformPhotoAspectRatio} {block:ShowAvatar}has-avatar{/block:ShowAvatar} {block:ShowHeaderImage}has-cover{/block:ShowHeaderImage} {select:Layout}">
+
+  <a class="skip" href="#posts">{lang:Skip to content}</a>
+
+  <div class="header-wrap">
+    <header class="header">
+      {block:ShowHeaderImage}
+      <a href="/" class="cover" aria-label="{Title}">
+        <img src="{HeaderImage}" sizes="100vw" alt="" decoding="async" loading="lazy">
+      </a>
+      {/block:ShowHeaderImage}
+      <div class="id-wrap">
+        {block:ShowAvatar}<img class="avatar {AvatarShape}" src="{PortraitURL-128}" alt="{Title}">{/block:ShowAvatar}
+        {block:ShowTitle}<h1 class="site-title"><a href="/">{Title}</a></h1>{/block:ShowTitle}
+        {block:HideTitle}<h1 hidden>{Title}</h1>{/block:HideTitle}
+      </div>
+      {block:ShowDescription}
+      <div class="descbox">
+        <span class="descbox-label eyebrow">{lang:About}</span>
+        <!-- description is a <div> — {Description} may contain block-level HTML -->
+        <div class="descbox-text">{Description}</div>
+      </div>
+      {/block:ShowDescription}
+    </header>
+  </div>
+
+<main class="main">
+
+  {block:IfShowNavigation}
+  <nav class="nav" aria-label="{lang:Main navigation}">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a href="/" class="{block:HomePage}active{/block:HomePage}" {block:HomePage}aria-current="page"{/block:HomePage}>{lang:Posts}</a>
+        {block:Likes}<a href="/likes" class="{block:LikesPage}active{/block:LikesPage}" {block:LikesPage}aria-current="page"{/block:LikesPage}>{lang:Likes}</a>{/block:Likes}
+        {block:ShareFollowing}<a href="/following" class="{block:FollowingPage}active{/block:FollowingPage}" {block:FollowingPage}aria-current="page"{/block:FollowingPage}>{lang:Following}</a>{/block:ShareFollowing}
+        {block:AskEnabled}<a href="/ask" class="{block:AskPage}active{/block:AskPage}" {block:AskPage}aria-current="page"{/block:AskPage}>{AskLabel}</a>{/block:AskEnabled}
+        {block:SubmissionsEnabled}<a href="/submit" class="{block:SubmitPage}active{/block:SubmitPage}" {block:SubmitPage}aria-current="page"{/block:SubmitPage}>{SubmitLabel}</a>{/block:SubmissionsEnabled}
+        {block:HasPages}{block:Pages}<a href="{URL}">{Label}</a>{/block:Pages}{/block:HasPages}
+        <a href="/archive">{lang:Archive}</a>
+      </div>
+      <div class="nav-tools">
+        {block:IfShowSearch}
+        <form class="nav-search" action="/search" method="get" role="search">
+          <button type="button" class="search-toggle" aria-label="{lang:Search}" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <span class="search-field">
+            <input type="search" name="q" value="{block:SearchPage}{SearchQuery}{/block:SearchPage}" placeholder="{lang:Search}" aria-label="{lang:Search this blog}">
+            <button type="button" class="search-close" aria-label="{lang:Close search}">&#215;</button>
+          </span>
+        </form>
+        {/block:IfShowSearch}
+      </div>
+    </div>
+  </nav>
+  {/block:IfShowNavigation}
+
+  {block:TagPage}<h2 class="page-title">{lang:Posts tagged Tag}</h2>{/block:TagPage}
+  {block:SearchPage}<h2 class="page-title">{lang:Search results for SearchQuery}</h2>{block:NoSearchResults}<p class="empty">{lang:Sorry no search results found}.</p>{/block:NoSearchResults}{/block:SearchPage}
+  {block:LikesPage}{block:NoLikes}<p class="empty">{lang:This Tumblr hasnt liked any posts yet}</p>{/block:NoLikes}{/block:LikesPage}
+  {block:FollowingPage}{block:NoFollowing}<p class="empty">{lang:This Tumblr hasnt followed any other Tumblrs}</p>{/block:NoFollowing}{/block:FollowingPage}
+  {block:IndexPage}{block:NoPosts}<p class="empty">{lang:This Tumblr hasnt made any posts}</p>{/block:NoPosts}{/block:IndexPage}
+
+  {block:AskPage}
+  <h2 class="page-title">{AskLabel}</h2>
+  <div class="form-card">
+    <iframe class="ask-frame" src="https://www.tumblr.com/ask_form/{Name}.tumblr.com" scrolling="no" frameborder="0" title="{AskLabel}"></iframe>
+  </div>
+  {/block:AskPage}
+
+  {block:SubmitPage}
+  <h2 class="page-title">{SubmitLabel}</h2>
+  <div class="form-card">
+    <iframe class="submit-frame" src="https://www.tumblr.com/submit_form/{Name}.tumblr.com" scrolling="no" frameborder="0" title="{SubmitLabel}"></iframe>
+  </div>
+  {/block:SubmitPage}
+
+  <div id="posts" class="posts">
+
+  {block:Posts}
+  <article class="card {block:Text}text{/block:Text}{block:Photo}photo{/block:Photo}{block:Photoset}photoset{/block:Photoset}{block:Quote}quote{/block:Quote}{block:Link}link{/block:Link}{block:Chat}chat{/block:Chat}{block:Audio}audio{/block:Audio}{block:Video}video{/block:Video}{block:Answer}answer{/block:Answer}{block:RebloggedFrom} reblogged{/block:RebloggedFrom}" id="post-{PostID}" data-post-id="{PostID}" data-permalink="{Permalink}">
+
+    <header class="top">
+      {block:LikesPage}<a href="{Permalink}"><img src="{PostBlogPortraitURL-30}" alt="">{PostBlogName}</a>{/block:LikesPage}
+      {block:RebloggedFrom}<a href="{ReblogParentURL}"><span class="reblog">{lang:Reblogged}</span></a>{/block:RebloggedFrom}
+      {block:Date}<span class="date"><a href="{Permalink}" title="{TimeAgo}"><time datetime="{Year}-{MonthNumberWithZero}-{DayOfMonthWithZero}T{24HourWithZero}:{Minutes}:{Seconds}">{ShortMonth} {DayOfMonth}{DayOfMonthSuffix}, {Year}</time></a></span>{/block:Date}
+    </header>
+
+    {block:Text}
+      {block:Title}<h2 class="post-title"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+      {block:NotReblog}<div class="body">{Body}</div>{/block:NotReblog}
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Text}
+
+    {block:Photo}
+      <!-- photo: click opens the gallery lightbox; href stays as a
+           no-JS fallback (native anchor behavior, not a JS rewrite) -->
+      <figure class="media">
+        <a class="media-frame" data-lb="{PhotoURL-500}" data-alt="{PhotoAlt}" href="{Permalink}" aria-label="{lang:View full size}">
+          <img src="{PhotoURL-500}" alt="{PhotoAlt}" decoding="async"{block:IfLazyImageLoading} loading="lazy"{/block:IfLazyImageLoading}{block:LivePhoto} data-live-photo="{LivePhotoURL}" data-live-photo-still-image-time="{LivePhotoStillImageTime}"{/block:LivePhoto}>
+        </a>
+        {block:NotReblog}{block:Caption}<figcaption class="body photo-caption">{Caption}</figcaption>{/block:Caption}{/block:NotReblog}
+      </figure>
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Photo}
+
+    {block:Photoset}
+      <!-- custom responsive photoset grid; each tile opens the gallery lightbox -->
+      <div class="media">
+        <div class="pset">
+          {block:Photos}
+          <a class="pset-img" data-lb="{PhotoURL-500}" data-alt="{PhotoAlt}" href="{Permalink}" aria-label="{lang:View full size}">
+            <img src="{PhotoURL-500}" alt="{PhotoAlt}" loading="lazy">
+          </a>
+          {/block:Photos}
+        </div>
+        {block:NotReblog}{block:Caption}<div class="body photo-caption">{Caption}</div>{/block:Caption}{/block:NotReblog}
+      </div>
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Photoset}
+
+    {block:Quote}
+      <div class="quote-inner">
+        <blockquote class="quote-text">&ldquo;{Quote}&rdquo;</blockquote>
+        {block:Source}<p class="quote-src">&mdash; {Source}</p>{/block:Source}
+      </div>
+    {/block:Quote}
+
+    {block:Link}
+      <a class="linkcard" {Target} href="{URL}">
+        {block:Thumbnail}
+        <div class="th-frame">
+          <img src="{Thumbnail-700}" alt="" data-lb="{Thumbnail-700}" decoding="async"{block:IfLazyImageLoading} loading="lazy"{/block:IfLazyImageLoading}>
+        </div>
+        {/block:Thumbnail}
+        <div class="lt">
+          {block:Host}<p class="host">{Host}</p>{/block:Host}
+          <p class="name">{Name}</p>
+          {block:Excerpt}<p class="excerpt">{Excerpt}</p>{/block:Excerpt}
+          {block:Author}<p class="author">{Author}</p>{/block:Author}
+        </div>
+      </a>
+      {block:NotReblog}{block:Description}<div class="body">{Description}</div>{/block:Description}{/block:NotReblog}
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Link}
+
+    {block:Chat}
+      {block:Title}<h2 class="post-title"><a href="{Permalink}">{Title}</a></h2>{/block:Title}
+      <ul class="chat-lines">
+        {block:Lines}<li>{block:Label}<b>{Label}</b> {/block:Label}{Line}</li>{/block:Lines}
+      </ul>
+    {/block:Chat}
+
+    {block:Audio}
+      <div class="audio-embed">{block:AudioEmbed}{AudioEmbed color="white"}{/block:AudioEmbed}</div>
+      {block:NotReblog}{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:NotReblog}
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Audio}
+
+    {block:Video}
+      <div class="video-embed">{Video-500}</div>
+      {block:NotReblog}{block:Caption}<div class="body">{Caption}</div>{/block:Caption}{/block:NotReblog}
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Video}
+
+    {block:Answer}
+      <div class="qa">
+        <div class="qa-who"><img src="{AskerPortraitURL-96}" alt=""><span><strong>{Asker}</strong> {lang:asked}</span></div>
+        <div class="body">{Question}</div>
+      </div>
+      {block:Answerer}
+      <div class="qa qa-answer">
+        <div class="qa-who"><img src="{AnswererPortraitURL-96}" alt=""><span><strong>{Answerer}</strong> answered</span></div>
+        <div class="body">{Answer}</div>
+      </div>
+      {/block:Answerer}
+      {block:NotReblog}<div class="body">{Replies}</div>{/block:NotReblog}
+      {block:RebloggedFrom}
+      <div class="trail">
+        {block:Reblogs}
+        <div class="trail-item">
+          <div class="trail-head">
+            {block:HasAvatar}<img src="{PortraitURL-64}" alt="">{/block:HasAvatar}
+            {block:IsActive}<a href="{Permalink}" target="_blank" rel="noopener">{Username}</a>{/block:IsActive}
+            {block:IsDeactivated}<span class="gone">{Username}</span>{/block:IsDeactivated}
+          </div>
+          <div class="body">{Body}</div>
+        </div>
+        {/block:Reblogs}
+      </div>
+      {/block:RebloggedFrom}
+    {/block:Answer}
+
+  {block:ContentSource}<div class="source">{lang:Source}: <a href="{SourceURL}">{SourceTitle}</a></div>{/block:ContentSource}
+  {block:PinnedPostLabel}<div class="pinned">{PinnedPostLabel}</div>{/block:PinnedPostLabel}
+
+  <footer class="foot">
+    {block:HasTags}
+    <ul class="tags">
+      {block:Tags}<li><a href="{TagURL}">#{Tag}</a></li>{/block:Tags}
+    </ul>
+    {/block:HasTags}
+    <div class="foot-row">
+      {block:NoteCount}<a href="{Permalink}#notes" class="notes-link">{NoteCountWithLabel}</a>{/block:NoteCount}
+      <span class="acts">
+        <!-- Permalink icon — takes the user straight to the post page -->
+        <a class="act" data-act="permalink" href="{Permalink}" title="{lang:Permalink}" aria-label="{lang:Permalink}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M6 18L18 6M18 6H9M18 6V15"/></svg>
+        </a>
+        <span class="act" data-act="reblog" title="{lang:Reblog}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></svg>{ReblogButton size="40"}</span>
+        <span class="act" data-act="like" title="{lang:Like}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>{LikeButton size="40"}</span>
+      </span>
+    </div>
+  </footer>
+
+  </article>
+
+  {block:PermalinkPage}
+    <section id="notes" class="notes-card" aria-label="{lang:Notes}">
+    {block:PostNotes}
+      <header class="notes-head">
+        <h3 class="notes-title">{lang:Notes}</h3>
+        {block:NoteCount}<span class="notes-count">{NoteCount}</span>{/block:NoteCount}
+      </header>
+      {PostNotes-64}
+    {/block:PostNotes}
+    </section>
+  {/block:PermalinkPage}
+
+  {/block:Posts}
+
+  {block:FollowingPage}{block:Blogs}
+  <article class="card blog">
+    <a class="bl-head" href="{BlogURL}" target="_blank" rel="noopener">
+      {block:ShowAvatar}<img src="{PortraitURL-128}" alt="">{/block:ShowAvatar}
+      <div><p class="bl-name">{Username}</p>{block:ShowTitle}<span class="bl-title">{Title}</span>{/block:ShowTitle}</div>
+    </a>
+    {block:ShowDescription}<div class="bl-desc">{Description}</div>{/block:ShowDescription}
+    <div class="thumbs">
+      {block:HighlightedPosts}<a href="{Permalink}" target="_blank" rel="noopener" style="background-image:url('{PhotoURL-250}')"></a>{/block:HighlightedPosts}
+    </div>
+  </article>
+  {/block:Blogs}{/block:FollowingPage}
+
+  </div>
+
+  {block:PermalinkPage}{block:PermalinkPagination}
+  <nav class="post-nav" aria-label="{lang:Post navigation}">
+    {block:PreviousPost}<a rel="prev" href="{PreviousPost}">&#8592; {lang:Older}</a>{/block:PreviousPost}
+    {block:NextPost}<a rel="next" class="next-post" href="{NextPost}">{lang:Newer} &#8594;</a>{/block:NextPost}
+  </nav>
+  {/block:PermalinkPagination}{/block:PermalinkPage}
+
+  {block:Pagination}
+  <nav class="pager" aria-label="{lang:Pagination}">
+    {block:PreviousPage}<a rel="prev" href="{PreviousPage}">&#8592; {lang:Previous}</a>{/block:PreviousPage}
+    <span class="pager-c">
+      <span class="pager-sep" aria-hidden="true"></span>
+      <span class="current-num">{CurrentPage}</span>
+      <span class="pager-of">/ {TotalPages}</span>
+      <span class="pager-sep" aria-hidden="true"></span>
+    </span>
+    {block:NextPage}<a rel="next" href="{NextPage}">{lang:Next} &#8594;</a>{/block:NextPage}
+  </nav>
+  {/block:Pagination}
+
+</main>
+
+  <footer class="site-foot">
+    <div class="foot-main">
+      <p class="foot-copy">{text:Footer text}</p>
+    </div>
+    <div class="foot-credit">
+      <a href="https://aqomiq.tumblr.com" target="_blank" rel="noopener">Aqomiq theme</a>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <a href="https://www.tumblr.com" target="_blank" rel="noopener">{lang:Powered by Tumblr}</a>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var D = document, $ = D.querySelectorAll.bind(D);
+
+  /* ============================================================
+     SEARCH
+     ============================================================ */
+  function closeSearch(f) {
+    f.classList.remove('open');
+    var t = f.querySelector('.search-toggle'), i = f.querySelector('input[type="search"]');
+    if (t) t.setAttribute('aria-expanded', 'false');
+    if (i) i.value = '';
+  }
+  function closeAll() {
+    $('.nav-search.open').forEach(closeSearch);
+  }
+
+  try {
+    var gc = parseInt(getComputedStyle(D.documentElement).getPropertyValue('--grid-cols'), 10);
+    if (isNaN(gc) || gc < 1) gc = 3;
+    if (gc > 6) gc = 6;
+    D.documentElement.style.setProperty('--grid-cols', String(gc));
+  } catch (e) {}
+
+  /* Prevent video autoplay */
+  function tameVideos(root) {
+    root.querySelectorAll('video').forEach(function (v) {
+      v.autoplay = false;
+      v.preload = 'metadata';
+      try { v.pause(); } catch (e) {}
+    });
+    root.querySelectorAll('iframe[src]').forEach(function (f) {
+      var s = f.getAttribute('src') || '';
+      if (s.indexOf('youtube.com') === -1 && s.indexOf('youtu.be') === -1 && s.indexOf('vimeo.com') === -1) return;
+      var sep = s.indexOf('?') > -1 ? '&' : '?';
+      s = s.replace(/([?&])autoplay=\d+/gi, '$1autoplay=0');
+      if (s.indexOf('autoplay=0') === -1) s += sep + 'autoplay=0';
+      f.setAttribute('src', s);
+    });
+  }
+
+  /* LIGHTBOX — minimal */
+  var LIGHTBOX_ID = 'ib-lightbox';
+  var CHROME = '.act, .top, .qa-who, .trail-head, .avatar, .bl-head';
+
+  function getLightbox() {
+    var lb = document.getElementById(LIGHTBOX_ID);
+    if (lb) return lb;
+
+    lb = document.createElement('div');
+    lb.id = LIGHTBOX_ID;
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Image viewer');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.tabIndex = -1;   // lightbox itself receives focus on open
+    lb.innerHTML =
+      '<button class="lb-prev" type="button" aria-label="Previous image">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>' +
+      '</button>' +
+      '<figure class="lb-stage"><img alt=""></figure>' +
+      '<button class="lb-next" type="button" aria-label="Next image">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>' +
+      '</button>' +
+      '<div class="lb-count"></div>';
+
+    document.body.appendChild(lb);
+
+    /* Backdrop closes; arrows navigate */
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) closeLightbox();
+      else if (e.target.closest('.lb-prev')) step(-1);
+      else if (e.target.closest('.lb-next')) step(1);
+    });
+
+    /* Minimal focus containment while open */
+    lb.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = lb.querySelectorAll('button');
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    /* Swipe navigation (passive) */
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    return lb;
+  }
+
+  function closeLightbox() {
+    var lb = document.getElementById(LIGHTBOX_ID);
+    if (!lb || !lb.classList.contains('active')) return;
+    var img = lb.querySelector('img');
+    img.onload = img.onerror = null;
+    img.removeAttribute('src');
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lb-open');
+    var trig = lb._trigger;
+    lb._trigger = null; lb._items = null; lb._i = -1;
+    if (trig && typeof trig.focus === 'function') trig.focus();  // restore focus
+  }
+
+  /* Collect every gallery image in a card (photo/photoset anchors first,
+     then any other <img>; chrome/profile images excluded) */
+  function collectItems(card) {
+    var items = [], seen = [];
+
+    card.querySelectorAll('a[data-lb]').forEach(function (a) {
+      var src = (a.getAttribute('data-lb') || '').trim();
+      if (!src) return;
+      items.push({ el: a, src: src, alt: a.getAttribute('data-alt') || '' });
+      seen.push(a);
+    });
+
+    card.querySelectorAll('img').forEach(function (img) {
+      var anc = img.closest('a');
+      if (anc && seen.indexOf(anc) !== -1) return;
+      if (img.closest(CHROME)) return;
+      var src = img.currentSrc || img.src;
+      if (!src) return;
+      items.push({ el: img, src: src, alt: img.getAttribute('alt') || '' });
+    });
+
+    return items;
+  }
+
+  function show(lb, item) {
+    var img = lb.querySelector('img'), count = lb.querySelector('.lb-count');
+    img.style.opacity = '0';
+    count.textContent = (lb._i + 1) + ' / ' + lb._items.length;
+
+    var done = function () {
+      img.style.opacity = '1';
+      lb.classList.add('active');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lb-open');
+    };
+
+    img.onload = done;
+    img.onerror = function () { img.onerror = null; done(); };  // broken-image badge shows, UI stays usable
+    img.alt = item.alt;
+    img.src = item.src;
+  }
+
+  function step(dir) {
+    var lb = document.getElementById(LIGHTBOX_ID);
+    if (!lb || !lb._items || !lb._items.length) return;
+    lb._i += dir;
+    if (lb._i < 0) lb._i = lb._items.length - 1;
+    if (lb._i >= lb._items.length) lb._i = 0;
+    show(lb, lb._items[lb._i]);
+  }
+
+  function openLightbox(el) {
+    var card = el.closest('.card');
+    if (!card) return false;
+    var items = collectItems(card);
+    if (!items.length) return false;
+
+    var lb = getLightbox();
+    lb._trigger = el;
+    lb._items = items;
+    lb._i = 0;
+    items.forEach(function (it, idx) { if (it.el === el) lb._i = idx; });
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden', 'true');
+    show(lb, items[lb._i]);
+    setTimeout(function () { lb.focus(); }, 0);  // focus the dialog itself
+    return true;
+  }
+
+  /* ============================================================
+     ONE DELEGATED CLICK HANDLER — search + lightbox
+     ============================================================ */
+  D.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!(el instanceof Element)) return;
+
+    /* Search toggle / close */
+    var t = el.closest('.search-toggle');
+    if (t) {
+      e.preventDefault();
+      var f = t.closest('.nav-search');
+      if (f.classList.contains('open')) { f.submit(); return; }
+      f.classList.add('open');
+      t.setAttribute('aria-expanded', 'true');
+      var si = f.querySelector('input[type="search"]');
+      if (si) si.focus();
+      return;
+    }
+    var c = el.closest('.search-close');
+    if (c) { closeSearch(c.closest('.nav-search')); return; }
+    $('.nav-search.open').forEach(function (x) { if (!x.contains(el)) closeSearch(x); });
+
+    /* Gallery lightbox */
+    var a = el.closest('a[data-lb]');
+    if (a) { if (openLightbox(a)) e.preventDefault(); return; }
+
+    var img = el.closest('img');
+    if (img) {
+      if (img.closest(CHROME)) return;
+      if (!img.closest('.card')) return;
+      if (openLightbox(img)) e.preventDefault();
+      return;
+    }
+
+    /* Plain link wrapping an image (click outside the image) */
+    var wrap = el.closest('a');
+    if (wrap && !wrap.closest('.linkcard, ' + CHROME)) {
+      var inner = wrap.querySelector('img');
+      if (inner && wrap.closest('.card') && openLightbox(inner)) e.preventDefault();
+    }
+  });
+
+  /* ============================================================
+     ONE KEYDOWN HANDLER — Escape closes search OR lightbox; arrows
+     navigate the lightbox only while it is open.
+     ============================================================ */
+  D.addEventListener('keydown', function (e) {
+    var lb = D.getElementById(LIGHTBOX_ID);
+    if (lb && lb.classList.contains('active')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      return;
+    }
+    if (e.key === 'Escape') closeAll();
+  });
+
+  /* Stop autoplay on the currently rendered videos. */
+  try { tameVideos(D); } catch (e) {}
+
+  /* ============================================================
+     ENDLESS SCROLLING (optional)
+     ============================================================ */
+  try {
+    var EL = {block:IfEndlessScrolling}true{/block:IfEndlessScrolling}{block:IfNotEndlessScrolling}false{/block:IfNotEndlessScrolling};
+    var ps = D.getElementById('posts'), pg = D.querySelector('.pager'), nx = pg && pg.querySelector('a[rel="next"]');
+    if (EL && ps && nx && 'IntersectionObserver' in window) {
+      var url = nx.href, bs = false, end = D.createElement('div'), io;
+      var more = function () {
+        if (!url || bs) return;
+        bs = true;
+        fetch(url).then(function (r) { return r.text(); }).then(function (h) {
+          var tmp = D.createElement('div'); tmp.innerHTML = h;
+          tmp.querySelectorAll('#posts > .card').forEach(function (c) { ps.appendChild(c); });
+          /* Stop autoplay on newly appended video embeds */
+          try { tameVideos(ps); } catch (e) {}
+          var ids = [];
+          tmp.querySelectorAll('#posts > .card[data-post-id]').forEach(function (c) { ids.push(parseInt(c.getAttribute('data-post-id'), 10)); });
+          if (ids.length && window.Tumblr && Tumblr.LikeButton && Tumblr.LikeButton.get_status_by_post_ids) {
+            try { Tumblr.LikeButton.get_status_by_post_ids(ids); } catch (e) {}
+          }
+          var m = tmp.querySelector('.pager a[rel="next"]');
+          url = m ? m.href : null; bs = false;
+          if (url) { io.unobserve(end); io.observe(end); } else io.disconnect();
+        }).catch(function () { bs = false; pg.hidden = false; io.disconnect(); });
+      };
+      io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) more(); }, { rootMargin: '800px' });
+      pg.hidden = true; ps.after(end); io.observe(end);
+    }
+  } catch (e) {}
+
+})();
+</script>
+
+{block:IfGoogleAnalytics}
+<script async src="https://www.googletagmanager.com/gtag/js?id={text:Google Analytics ID}"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', '{text:Google Analytics ID}');</script>
+{/block:IfGoogleAnalytics}
+
+{CustomJS}
+
+</body>
+</html>
